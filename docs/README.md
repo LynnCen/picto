@@ -1,34 +1,34 @@
-# Picto Documentation
+# Picto 文档
 
-## Quick Start
+## 快速开始
 
-- **[Getting Started](./getting-started.md)** - Install and use Picto in 5 minutes
-- **[Concepts](./concepts.md)** - Core concepts and architecture
-- **[How It Works](./how-it-works.md)** - Technical implementation details
+- **[快速开始](./getting-started.md)** - 5 分钟内完成安装和首次使用
+- **[核心概念](./concepts.md)** - 理解 Picto 的设计思想
+- **[工作原理](./how-it-works.md)** - 深入技术实现细节
 
-## Tutorials
+## 教程
 
-Step-by-step guides for learning Picto from scratch. Start here if you want to understand how Picto is built.
+从零开始理解 Picto 的设计与实现。适合想深入了解工具内部原理的开发者。
 
-| Tutorial | Description | Time |
-|----------|-------------|------|
-| [01 - Pain Points](./tutorials/01-pain-points.md) | Why Picto exists | 15 min |
-| [02 - Solution Design](./tutorials/02-solution-design.md) | Core design decisions | 30 min |
-| [03 - Project Setup](./tutorials/03-project-setup.md) | Building the infrastructure | 60 min |
-| [04 - CLI Development](./tutorials/04-cli-development.md) | Command-line interface | 45 min |
-| [05 - Core Engine](./tutorials/05-core-engine.md) | Engine implementation | 90 min |
+| 教程 | 内容 | 时长 |
+|------|------|------|
+| [01 - 问题的本质](./tutorials/01-pain-points.md) | 为什么需要 Picto | 15 分钟 |
+| [02 - 方案设计](./tutorials/02-solution-design.md) | 核心设计决策的推导 | 30 分钟 |
+| [03 - 项目搭建](./tutorials/03-project-setup.md) | Monorepo 基础设施 | 60 分钟 |
+| [04 - CLI 开发](./tutorials/04-cli-development.md) | 命令行界面实现 | 45 分钟 |
+| [05 - 核心引擎](./tutorials/05-core-engine.md) | 引擎与插件系统 | 90 分钟 |
 
-See [tutorials/README.md](./tutorials/README.md) for the complete learning path.
+完整学习路径见 [tutorials/README.md](./tutorials/README.md)。
 
-## Document Structure
+## 文档结构
 
 ```
 docs/
-├── README.md              # This file
-├── getting-started.md     # Quick start guide
-├── concepts.md            # Core concepts
-├── how-it-works.md        # Technical details
-└── tutorials/             # Step-by-step tutorials
+├── README.md              # 本文件
+├── getting-started.md     # 快速开始指南
+├── concepts.md            # 核心概念
+├── how-it-works.md        # 技术原理
+└── tutorials/             # 深度教程
     ├── README.md
     ├── 01-pain-points.md
     ├── 02-solution-design.md

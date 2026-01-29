@@ -1,77 +1,62 @@
-# Tutorials
+# 教程
 
-This directory contains step-by-step tutorials for learning Picto from scratch.
+本系列教程带你从零理解 Picto 的设计与实现。
 
-## Learning Path
+## 学习路径
 
-### Part 1: Understanding the Problem
+### 第一部分：理解问题
 
-**[01-pain-points.md](./01-pain-points.md)** - Why Picto Exists
+**[01 - 问题的本质](./01-pain-points.md)**
 
-Before diving into implementation, understand the real problems Picto solves:
-- The design-to-code gap in modern development
-- Manual icon workflow inefficiencies
-- Why existing solutions fall short
+在写代码之前，先理解我们要解决什么问题：
+- 设计稿到代码的鸿沟在哪里
+- 手动流程的真实时间成本
+- 现有方案为什么不够好
 
-### Part 2: Solution Design
+### 第二部分：设计方案
 
-**[02-solution-design.md](./02-solution-design.md)** - Core Design Decisions
+**[02 - 方案设计](./02-solution-design.md)**
 
-How we approached solving these problems:
-- Plugin architecture rationale
-- Data flow design
-- Configuration system design
-- Caching strategy
+如何系统性地解决这些问题：
+- 为什么选择插件化架构
+- 数据流如何设计
+- 缓存策略的推导
 
-### Part 3: Building from Scratch
+### 第三部分：动手实现
 
-**[03-project-setup.md](./03-project-setup.md)** - Project Infrastructure
+**[03 - 项目搭建](./03-project-setup.md)**
 
-Setting up a professional TypeScript monorepo:
-- Monorepo structure with pnpm workspaces
-- TypeScript configuration
-- Build system (tsup + Turborepo)
-- Testing framework (Vitest)
-- Code quality tools
+搭建专业的 TypeScript Monorepo：
+- pnpm workspace 的本质
+- TypeScript 配置的核心要点
+- 构建系统的选择
 
-**[04-cli-development.md](./04-cli-development.md)** - CLI Implementation
+**[04 - CLI 开发](./04-cli-development.md)**
 
-Building the command-line interface:
-- CLI framework selection (CAC)
-- Command structure design
-- Configuration loading
-- User interaction patterns
+实现命令行界面：
+- CLI 框架的选型逻辑
+- 命令结构设计
+- 用户交互模式
 
-**[05-core-engine.md](./05-core-engine.md)** - Core Engine Development
+**[05 - 核心引擎](./05-core-engine.md)**
 
-Implementing the heart of Picto:
-- Engine architecture
-- Plugin system implementation
-- Figma API integration
-- SVG transformation
-- Code generation
+实现 Picto 的核心：
+- 引擎架构
+- 插件系统
+- Figma API 集成
+- 代码生成
 
-### Part 4: Advanced Topics
+## 前置知识
 
-**[06-advanced-topics.md](./06-advanced-topics.md)** - Going Further
+- TypeScript 基础
+- Node.js 使用经验
+- npm/pnpm 包管理
+- REST API 基本概念
 
-Deep dives into specific areas:
-- Performance optimization
-- Caching implementation
-- Error handling patterns
-- Testing strategies
+## 时间估算
 
-## Prerequisites
+- 第一部分：1 小时（理解问题）
+- 第二部分：1 小时（设计思考）
+- 第三部分：6-8 小时（动手实现）
 
-- Basic TypeScript knowledge
-- Familiarity with Node.js
-- Understanding of npm/pnpm package management
-- Basic understanding of REST APIs
-
-## Time Estimate
-
-- Part 1-2: 2 hours (understanding)
-- Part 3: 8-10 hours (implementation)
-- Part 4: 4-6 hours (advanced)
-
-Total: ~15-18 hours for complete understanding
+完整学习约需 8-10 小时。
