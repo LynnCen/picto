@@ -1,159 +1,38 @@
-# Picto 文档
+# Picto Documentation
 
-Picto 是一个自动化图标管理工具，从设计工具（Figma、Iconfont）拉取图标并生成各种框架的组件代码。
+## Quick Start
 
-## 文档目录
+- **[Getting Started](./getting-started.md)** - Install and use Picto in 5 minutes
+- **[Concepts](./concepts.md)** - Core concepts and architecture
+- **[How It Works](./how-it-works.md)** - Technical implementation details
 
-### 基础学习
+## Tutorials
 
-从这里开始了解 Picto：
+Step-by-step guides for learning Picto from scratch. Start here if you want to understand how Picto is built.
 
-**[01-基础概念](./01-基础概念.md)**
-- 什么是 Picto
-- 解决的核心问题
-- 设计思想和架构概览
+| Tutorial | Description | Time |
+|----------|-------------|------|
+| [01 - Pain Points](./tutorials/01-pain-points.md) | Why Picto exists | 15 min |
+| [02 - Solution Design](./tutorials/02-solution-design.md) | Core design decisions | 30 min |
+| [03 - Project Setup](./tutorials/03-project-setup.md) | Building the infrastructure | 60 min |
+| [04 - CLI Development](./tutorials/04-cli-development.md) | Command-line interface | 45 min |
+| [05 - Core Engine](./tutorials/05-core-engine.md) | Engine implementation | 90 min |
 
-**[02-工作原理](./02-工作原理.md)**
-- Figma API 交互原理
-- 文档树遍历机制
-- SVG 到 JSX 转换
-- 缓存策略设计
+See [tutorials/README.md](./tutorials/README.md) for the complete learning path.
 
-**[03-快速开始](./03-快速开始.md)**
-- 安装和配置
-- 第一次使用
-- 常见问题
-
-### 使用指南
-
-深入使用 Picto：
-
-**[04-配置系统](./04-配置系统.md)**
-- 配置文件结构
-- 数据源配置详解
-- 输出配置选项
-- 缓存和优化配置
-
-**[05-插件系统](./05-插件系统.md)**
-- 插件架构设计
-- 数据源插件开发
-- 处理器插件开发
-- 生成器插件开发
-
-### 开发指南
-
-参与 Picto 开发：
-
-**[06-项目搭建](./06-项目搭建.md)**
-- Monorepo 架构
-- 开发环境配置
-- 构建和测试
-- 发布流程
-
-**[07-核心实现](./07-核心实现.md)**
-- Engine 引擎实现
-- Figma Source 详解
-- React Generator 详解
-- Cache Manager 详解
-
-**[08-最佳实践](./08-最佳实践.md)**
-- 性能优化技巧
-- 错误处理策略
-- 测试编写指南
-- 插件开发建议
-
-### 其他资源
-
-**[09-技术深入](./09-技术深入/)**
-- 完整技术流程分析
-- 性能优化深入探讨
-
-**[10-内部文档](./10-内部文档/)**
-- 开发日志
-- 里程碑记录
-- 决策记录
-
-## 学习路径
-
-### 新手用户
-
-目标：快速开始使用 Picto
+## Document Structure
 
 ```
-01-基础概念 (15 min)
-   ↓
-03-快速开始 (10 min)
-   ↓
-04-配置系统 (20 min)
+docs/
+├── README.md              # This file
+├── getting-started.md     # Quick start guide
+├── concepts.md            # Core concepts
+├── how-it-works.md        # Technical details
+└── tutorials/             # Step-by-step tutorials
+    ├── README.md
+    ├── 01-pain-points.md
+    ├── 02-solution-design.md
+    ├── 03-project-setup.md
+    ├── 04-cli-development.md
+    └── 05-core-engine.md
 ```
-
-总时间：约 45 分钟
-
-### 深度理解
-
-目标：完全理解 Picto 工作原理
-
-```
-01-基础概念 (15 min)
-   ↓
-02-工作原理 (30 min)
-   ↓
-05-插件系统 (20 min)
-   ↓
-07-核心实现 (40 min)
-```
-
-总时间：约 1.5 小时
-
-### 贡献者
-
-目标：开始贡献代码
-
-```
-完成"深度理解"路径
-   ↓
-06-项目搭建 (30 min)
-   ↓
-08-最佳实践 (20 min)
-   ↓
-阅读源码并提交 PR
-```
-
-总时间：约 2.5 小时
-
-## 快速索引
-
-### 核心概念
-
-- [插件化架构](./01-基础概念.md#核心设计思想)
-- [数据流管道](./01-基础概念.md#数据流管道)
-- [IconData 数据结构](./01-基础概念.md#数据模型)
-
-### 技术原理
-
-- [Figma API 交互](./02-工作原理.md#figma-api-交互原理)
-- [文档树遍历](./02-工作原理.md#文档树遍历)
-- [SVG 转 JSX](./02-工作原理.md#svg-到-jsx-转换)
-- [缓存策略](./02-工作原理.md#缓存策略)
-
-### 实践指南
-
-- [获取 Figma Token](./03-快速开始.md#获取-figma-token)
-- [配置文件示例](./04-配置系统.md)
-- [开发自定义插件](./05-插件系统.md)
-
-## 获取帮助
-
-- GitHub Issues: https://github.com/picto/picto/issues
-- 源码仓库: https://github.com/picto/picto
-- 示例项目: `apps/demo-figma-react`
-
-## 贡献文档
-
-发现文档问题或想要改进？
-
-1. Fork 仓库
-2. 编辑对应文档
-3. 提交 Pull Request
-
-文档使用 Markdown 编写，保持简洁清晰的技术讲解风格。
