@@ -1,214 +1,155 @@
-# Why Picto Exists
+# 问题的本质
 
-This document explains the real-world problems that motivated Picto's creation. Understanding these problems is essential before diving into implementation details.
+## 一个普遍存在的鸿沟
 
-## The Design-to-Code Gap
+软件开发中有一个普遍现象：**生产数据的人和消费数据的人使用不同的工具**。
 
-Modern product development separates design and engineering. Designers work in tools like Figma, while developers write code in IDEs. This separation creates a fundamental challenge: **how do design assets flow into code?**
+设计师用 Figma 画图，开发者用 VS Code 写代码。产品经理用 Notion 写文档，开发者要把需求变成代码。数据分析师用 Excel 整理数据，开发者要把数据导入数据库。
 
-For icons specifically, this gap manifests as a tedious manual process.
+这些场景有一个共同点：**数据需要跨越工具边界**。
 
-## The Manual Icon Workflow
+跨越边界的方式通常是"手动"——复制粘贴、导出导入、重新录入。而"手动"在软件工程中几乎总是一个危险信号。
 
-Consider a typical scenario: a designer maintains an icon library in Figma with 200 icons. A developer needs to use these icons in a React application.
+## 为什么"手动"是反模式
 
-### Step 1: Export from Figma
+### 人会犯错
 
-The developer must:
-1. Open the Figma file
-2. Navigate to each icon
-3. Select the icon
-4. Right-click → Export → SVG
-5. Choose export location
-6. Rename if needed (Figma's default names may not match code conventions)
+手动操作依赖人的注意力和记忆力，而这两样东西都不可靠。
 
-For 200 icons, this takes approximately 30-40 minutes of repetitive clicking.
+你手动导出 200 个图标，导到第 150 个的时候，你能确保前面 149 个都没问题吗？你能确保没有漏掉任何一个？你能确保每个图标的命名都符合规范？
 
-### Step 2: Clean the SVG
+不能。人类大脑不适合做这种重复性核查工作。
 
-Figma exports contain unnecessary metadata:
+### 手动无法扩展
 
-```xml
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <g id="icon/arrow-up" data-figma-node-id="615:325">
-    <path d="M12 4L12 20M12 4L6 10M12 4L18 10" stroke="#333333" stroke-width="2"/>
-  </g>
-</svg>
-```
+10 个图标手动处理还行，200 个就很痛苦，2000 个根本不可能。
 
-Issues to fix:
-- Remove `data-figma-*` attributes
-- Remove unnecessary `<g>` wrappers
-- Optimize path data
-- Standardize color values
+更糟的是，手动操作的成本与数量成**线性关系**：数量翻倍，时间翻倍。而自动化的成本是**固定的**：写一次脚本，处理任意数量。
 
-Manual cleanup for 200 files takes another 20-30 minutes.
+### 手动无法重复
 
-### Step 3: Convert to React Components
+设计师改了一个图标，你需要重新走一遍流程。
 
-SVG syntax differs from JSX:
+手动操作最大的问题是**不可重复**。每次执行都是独立的，上次的努力无法复用。而自动化是**幂等的**：运行一次和运行一百次，结果相同。
 
-```xml
-<!-- SVG -->
-<path stroke-width="2" fill-opacity="0.5"/>
-```
+### 手动无法验证
 
-```jsx
-// JSX
-<path strokeWidth={2} fillOpacity={0.5}/>
-```
+手动操作完成后，你怎么知道结果是对的？
 
-Each icon needs:
-1. Create a new `.tsx` file
-2. Convert SVG attributes to JSX (kebab-case → camelCase)
-3. Wrap in a React component
-4. Add TypeScript types
-5. Export from index file
+只能人工核查。而人工核查本身又是一个手动操作，同样会犯错。
 
-For 200 icons, this takes 1-2 hours.
+自动化可以加入验证步骤：检查文件数量、校验内容格式、对比差异。验证本身也是自动的。
 
-### Step 4: Maintain Over Time
+## 数据转换问题的特征
 
-Icons change. Designers add new icons, modify existing ones, remove deprecated ones. Each change requires repeating the entire process.
+图标管理属于一类更广泛的问题：**数据转换问题**。
 
-If icons update twice per month, the annual time cost is:
+这类问题有三个共同特征：
 
-```
-(40 min export + 30 min clean + 90 min convert) × 24 updates = 64 hours/year
-```
+### 1. 确定性
 
-That's **8 full working days** spent on mechanical, error-prone work.
+给定相同的输入，必然产生相同的输出。
 
-## Why Existing Solutions Fall Short
+Figma 文件没变，导出的 SVG 就不应该变。SVG 没变，生成的 React 组件就不应该变。
 
-### Icon Fonts
+这种确定性意味着：**不需要人类判断**。没有"看情况"、没有"视情况而定"。
 
-Icon fonts (like Font Awesome) convert icons to font glyphs.
+### 2. 可形式化
 
-Advantages:
-- Good browser compatibility
-- Simple to use (`<i class="fa-arrow-up">`)
+转换规则可以用明确的算法描述。
 
-Problems:
-- **Single color only**: Cannot have multi-colored icons
-- **No CSS styling**: Cannot apply gradients, complex fills
-- **Full bundle**: Must load entire font even if using few icons
-- **Accessibility**: Screen readers struggle with icon fonts
-- **Blurry rendering**: Sub-pixel rendering issues on some displays
+"把 SVG 属性名从 kebab-case 转成 camelCase"——这是一个可以用代码实现的规则。
+"把 `stroke-width` 改成 `strokeWidth`"——这是一个字符串替换操作。
 
-### SVG Sprites
+没有模糊地带，没有需要"感觉"的部分。
 
-SVG sprites combine icons into a single file:
+### 3. 高频重复
+
+这个转换需要反复执行。
+
+设计师每周更新图标，你每周都要跑一遍流程。一年 52 周，流程执行 52 次。
+
+如果一个操作只需要做一次，手动做也无妨。但如果要做 52 次、520 次、5200 次，手动就是灾难。
+
+## 为什么现有方案不够好
+
+### 图标字体的本质局限
+
+图标字体把矢量图形编码成字体字形。这个做法有一个根本性问题：**字体是为文字设计的，不是为图形设计的**。
+
+文字的特点是：单色、等宽网格、有基线对齐。
+图形的需求是：多色、任意尺寸、精确定位。
+
+把图形塞进字体的框架里，必然要做妥协：
+
+- 单色限制：字体只能有一个颜色。想要多色图标？不行。
+- 渲染模糊：字体使用 hinting 技术优化文字显示，但这套技术对图形可能产生负面效果。
+- 语义丢失：屏幕阅读器看到的是 Unicode 码点，不是"这是一个箭头图标"。
+
+图标字体是一个历史产物。在 SVG 支持不好的年代，它是最佳选择。现在，它是一个 legacy 方案。
+
+### SVG Sprite 的维护困境
+
+SVG Sprite 把多个图标合并成一个文件，用 `<symbol>` 定义，用 `<use>` 引用。
 
 ```xml
-<svg style="display:none">
+<svg>
   <symbol id="arrow-up" viewBox="0 0 24 24">...</symbol>
   <symbol id="arrow-down" viewBox="0 0 24 24">...</symbol>
 </svg>
 ```
 
-Usage:
-```html
-<svg><use href="#arrow-up"/></svg>
-```
+这解决了多色问题，但引入了新问题：**sprite 文件需要手动维护**。
 
-Advantages:
-- Multi-color support
-- Single HTTP request
+每次图标更新，你要：
+1. 编辑 sprite 文件
+2. 添加新的 `<symbol>`
+3. 删除废弃的 `<symbol>`
+4. 确保 id 不冲突
 
-Problems:
-- **Manual maintenance**: Must manually update sprite file
-- **No tree-shaking**: Entire sprite loads even if using one icon
-- **Build complexity**: Requires build step to generate sprite
-- **No type safety**: No TypeScript support
+这又回到了手动操作的困境。
 
-### Existing CLI Tools
+另一个问题是**无法 tree-shaking**。用户用了 1 个图标，浏览器要下载包含 200 个图标的 sprite 文件。这在 HTTP/1.1 时代是优化（减少请求数），在 HTTP/2 时代反而是劣势（无法按需加载）。
 
-Some tools automate parts of this workflow, but typically:
-- Support only one design tool (Figma OR Iconfont, not both)
-- Generate only one framework (React OR Vue, not both)
-- Lack intelligent caching (re-download everything each time)
-- No incremental updates
-- Limited customization
+### 现有工具的通用性问题
 
-## What Picto Does Differently
+市面上有一些图标管理工具，但它们通常针对特定场景设计：
 
-Picto addresses each pain point:
+- 只支持一个数据源（Figma 或 Iconfont）
+- 只输出一种格式（React 或 Vue）
+- 假设特定的项目结构
 
-### 1. Direct Design Tool Integration
+这些工具解决的是**特定问题**，而不是**这类问题**。
 
-```bash
-picto pull
-```
+当你的场景稍有不同——比如需要同时支持 Figma 和本地 SVG，或者需要同时输出 React 和 Vue——这些工具就不适用了。
 
-One command fetches icons directly from Figma via API. No manual export.
+## 问题的本质定义
 
-### 2. Automatic Transformation
+现在可以精确定义我们要解决的问题了：
 
-SVG → JSX conversion happens automatically:
-- Attribute name conversion
-- Component wrapping
-- TypeScript types generation
-- Index file maintenance
+> **将设计工具中的图标数据，自动转换为前端框架的组件代码。**
 
-### 3. Multi-Source, Multi-Target
+这个定义包含几个关键词：
 
-Single configuration supports:
-- Multiple sources: Figma, Iconfont, local SVG
-- Multiple outputs: React, Vue, Svelte, Web Components
+- **设计工具**：Figma、Sketch、Iconfont 等，数据源可能多样
+- **图标数据**：结构化的矢量图形信息
+- **自动转换**：无需人工干预，可重复执行
+- **前端框架**：React、Vue、Svelte 等，输出目标可能多样
+- **组件代码**：不是原始 SVG，是可直接使用的组件
 
-### 4. Intelligent Caching
+## 解决方案的方向
 
-Three-layer caching strategy:
-1. **TTL cache**: Skip network if recently fetched
-2. **Version check**: Compare Figma file version
-3. **Incremental update**: Only process changed icons
+根据问题的特征，解决方案应该满足：
 
-Result: Subsequent runs complete in seconds, not minutes.
+1. **自动化**：消除所有手动步骤
+2. **通用化**：支持多种输入源和输出目标
+3. **增量化**：只处理变化的部分，不重复劳动
+4. **可验证**：自动检查结果正确性
 
-### 5. Type Safety
+这不是一个"最好能有"的优化，而是一个"必须解决"的工程问题。
 
-Generated components include full TypeScript definitions:
-
-```typescript
-export interface IconArrowUpProps extends React.SVGProps<SVGSVGElement> {}
-
-export const IconArrowUp: React.FC<IconArrowUpProps> = (props) => {
-  return <svg {...props}>...</svg>
-}
-```
-
-IDE autocompletion and type checking work out of the box.
-
-## The Core Insight
-
-The fundamental insight behind Picto:
-
-> **Icon management is a data transformation problem, not a manual task.**
-
-Input: Design tool data (Figma API response)
-Output: Framework-specific code (React components)
-
-This transformation is:
-- **Deterministic**: Same input always produces same output
-- **Automatable**: No human judgment required
-- **Repeatable**: Must run frequently as designs change
-
-Any deterministic, automatable, repeatable task should be handled by software, not humans.
-
-## Summary
-
-| Problem | Traditional | Picto |
-|---------|-------------|-------|
-| Export icons | Manual clicking | API automation |
-| Clean SVG | Manual editing | Automatic optimization |
-| Convert to components | Manual coding | Code generation |
-| Update icons | Repeat everything | Incremental update |
-| Multiple frameworks | Maintain separately | Single source of truth |
-| Type safety | Manual types | Auto-generated |
-
-Understanding these problems provides context for the design decisions covered in the next tutorial.
+下一篇，我们来设计解决方案的架构。
 
 ---
 
-Next: [02-solution-design.md](./02-solution-design.md) - How Picto solves these problems
+下一篇：[02 - 方案设计](./02-solution-design.md)
