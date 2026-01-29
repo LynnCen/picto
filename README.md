@@ -22,15 +22,33 @@ A modern, type-safe CLI tool for managing icons from design tools (Figma, Iconfo
 
 ## 🚧 Development Status
 
-This project is currently in **Phase 0: Infrastructure Setup**.
+**Current Version**: v0.5.0-beta  
+**Status**: 🚀 Active Development & Production Ready
 
-- ✅ Monorepo structure configured
-- ✅ TypeScript and build tools configured
-- ✅ Code quality tools configured (ESLint, Prettier, Husky)
-- ✅ Testing framework configured (Vitest)
-- ✅ Turborepo build system configured
-- ⏳ CI/CD setup (coming soon)
-- ⏳ Core implementation (Phase 1)
+### 已完成功能 ✅
+
+- ✅ **Phase 0**: 完整基础设施（Monorepo, TypeScript, 构建工具, 测试框架）
+- ✅ **Phase 1**: MVP 核心功能
+  - CLI 框架（完整命令支持）
+  - 配置系统（Zod 验证）
+  - 核心引擎和插件系统
+  - Figma 集成（完整支持）
+  - React/Vue 组件生成
+  - 智能缓存机制
+  - Watch 模式
+
+### 进行中 🚧
+
+- 🚧 **Documentation**: 完善文档系统
+- 🚧 **Plugin System**: 插件生态建设
+- 🚧 **Testing**: 测试覆盖率提升
+
+### 下一步计划 ⏳
+
+- ⏳ Iconfont 集成优化
+- ⏳ 本地 SVG 扫描增强
+- ⏳ VS Code 扩展
+- ⏳ Web 管理界面
 
 ## 📦 Packages
 
@@ -100,10 +118,24 @@ pnpm --filter @picto/core dev
 
 ## 📖 Documentation
 
-- [Architecture Design](./ARCHITECTURE.md) - System architecture and technical design
-- [Contributing Guide](./CONTRIBUTING.md) - How to contribute to Picto
-- [Development Tutorials](./docs/tutorials/) - Step-by-step development tutorials
-- [API Reference](./docs/api/) - Complete API documentation (coming soon)
+### 🚀 快速开始
+
+- **[5 分钟快速开始](./docs/01-快速上手/快速开始.md)** - 立即体验 Picto
+- **[安装指南](./docs/01-快速上手/安装指南.md)** - 安装 Picto CLI
+- **[完整文档中心](./docs/README.md)** - 浏览所有文档 📚
+
+### 🎓 系统学习
+
+想从零开始学习构建 Picto？
+
+→ **[教学指南](./docs/08-教学指南/README.md)** - 从业务痛点到完整实现的系统化教学（45 周课程）
+
+### 👨‍💻 开发者
+
+- [架构设计](./docs/04-架构设计/系统架构.md) - 系统架构和技术设计
+- [贡献指南](./CONTRIBUTING.md) - 如何为 Picto 贡献代码
+- [API 参考](./docs/05-API参考/README.md) - 完整 API 文档
+- [插件开发](./docs/07-插件开发/README.md) - 扩展 Picto 功能
 
 ## 🗺️ Roadmap
 
